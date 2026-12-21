@@ -1,10 +1,11 @@
 Package: rsthemecollection
-Title: Doom One and Modus Themes for 'RStudio'
-Version: 0.2.0
+Title: Doom One, Modus and Nordic Themes for 'RStudio'
+Version: 0.3.0
 Authors@R:
     person("Chen", "YA", email = "tpc.etp.operation@gmail.com", role = c("aut", "cre"))
 Description: Editor themes for 'RStudio' based on the 'doom-one' and
-    'modus-themes' colour palettes from Emacs. Each theme is described by a
+    'modus-themes' colour palettes from Emacs and
+    the 'nordic.nvim' palette from 'Neovim'. Each theme is described by a
     small palette file and rendered into an '.rstheme' file, which is then
     installed and applied through 'rstudioapi'.
 License: MIT + file LICENSE

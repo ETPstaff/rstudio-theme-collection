@@ -1,11 +1,12 @@
 # rstudio-theme-collection
 
-把 Emacs 的 **doom-one** 與 **modus-themes** 配色帶進 RStudio 的 R 套件。
+把 Emacs 的 **doom-one**、**modus-themes** 與 Neovim 的 **nordic.nvim** 配色帶進 RStudio 的 R 套件。
 
 | 主題 id | RStudio 中的名稱 | 類型 |
 |---|---|---|
 | `doom-one` | Doom One | 暗色 |
 | `modus-vivendi` | Modus Vivendi | 暗色 |
+| `nordic` | Nordic | 暗色 |
 | `modus-operandi-tinted` | Modus Operandi Tinted | 亮色 |
 
 ## 安裝
@@ -108,4 +109,5 @@ use_theme("~/my-theme.dcf")
 
 - [doom-themes](https://github.com/doomemacs/themes)（doom-one 配色）
 - [modus-themes](https://protesilaos.com/emacs/modus-themes)，作者 Protesilaos Stavrou（modus-operandi-tinted、modus-vivendi 配色）
+- [nordic.nvim](https://github.com/AlexvZyl/nordic.nvim)，作者 Alexander van Zyl（nordic 配色，MIT 授權）
 - [rsthemes](https://github.com/gadenbuie/rsthemes)，作者 Garrick Aden-Buie（RStudio 介面的 CSS selector 參考自此，MIT 授權）
