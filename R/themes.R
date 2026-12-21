@@ -138,6 +138,28 @@ write_theme <- function(theme, path = NULL) {
 # Internals
 # ---------------------------------------------------------------------------
 
+# RStudio UI fields and the editor field each one defaults to.
+ui_defaults <- c(
+  ui_background       = "gutter_bg",
+  ui_border           = "gutter_bg",
+  ui_tab_bg           = "gutter_bg",
+  ui_tab_fg           = "gutter_fg",
+  ui_tab_hover_bg     = "active_line",
+  ui_tab_active_bg    = "background",
+  ui_tab_active_fg    = "foreground",
+  ui_toolbar_bg       = "background",
+  ui_toolbar_fg       = "foreground",
+  ui_search_bg        = "gutter_bg",
+  ui_progress         = "cursor",
+  ui_menu_bg          = "background",
+  ui_menu_fg          = "foreground",
+  ui_menu_selected_bg = "selection",
+  ui_menu_selected_fg = "foreground",
+  ui_menu_border      = "print_margin",
+  ui_scrollbar_track  = "background",
+  ui_scrollbar_thumb  = "selection"
+)
+
 palette_dir <- function() {
   system.file("palettes", package = "rsthemecollection", mustWork = TRUE)
 }
@@ -173,6 +195,12 @@ read_palette <- function(theme) {
   for (key in c("name", "is_dark")) {
     if (is.null(pal[[key]]) || is.na(pal[[key]])) {
       stop("Palette is missing the '", key, "' field: ", path, call. = FALSE)
+    }
+  }
+  # Optional UI fields fall back to an editor colour when not given
+  for (key in names(ui_defaults)) {
+    if (is.null(pal[[key]]) || is.na(pal[[key]])) {
+      pal[[key]] <- pal[[ui_defaults[[key]]]]
     }
   }
   pal$is_dark <- toupper(pal$is_dark)

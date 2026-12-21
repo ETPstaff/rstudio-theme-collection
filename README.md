@@ -12,7 +12,7 @@
 
 ```r
 # install.packages("remotes")
-remotes::install_github("<your-github-username>/rstudio-theme-collection")
+remotes::install_github("ETPstaff/rstudio-theme-collection")
 ```
 
 > 套件名稱是 `rsthemecollection`（R 套件名稱不能有 `-`），GitHub repo 名稱則是 `rstudio-theme-collection`。
@@ -76,14 +76,36 @@ use_theme("~/my-theme.dcf")
 | `debug_line` | 除錯時目前執行行的底色 |
 | `rainbow_1` … `rainbow_7` | 彩虹括號（需開啟 Global Options > Code > Display > Use rainbow parentheses） |
 
+### RStudio 介面欄位（選填）
+
+這些欄位控制編輯器以外的部分：分頁、工具列、窗格之間的空隙、彈出選單、捲軸。沒填的話會自動沿用括號裡的編輯器顏色，所以舊的 palette 檔不用改也能用。
+
+| 欄位 | 用途 |
+|---|---|
+| `ui_background` | 整個視窗底色，也就是窗格之間的空隙（`gutter_bg`） |
+| `ui_border` | 窗格邊框（`gutter_bg`） |
+| `ui_tab_bg`, `ui_tab_fg` | 分頁列與未選取分頁（`gutter_bg`, `gutter_fg`） |
+| `ui_tab_hover_bg` | 滑鼠移到分頁上（`active_line`） |
+| `ui_tab_active_bg`, `ui_tab_active_fg` | 目前選取的分頁（`background`, `foreground`） |
+| `ui_toolbar_bg`, `ui_toolbar_fg` | 主工具列、各窗格工具列、`View()` 表頭（`background`, `foreground`） |
+| `ui_search_bg` | 搜尋框（`gutter_bg`） |
+| `ui_progress` | 背景工作 / Build 的進度條（`cursor`） |
+| `ui_menu_bg`, `ui_menu_fg` | 自動完成、下拉選單（`background`, `foreground`） |
+| `ui_menu_selected_bg`, `ui_menu_selected_fg` | 選單中選取的項目（`selection`, `foreground`） |
+| `ui_menu_border` | 選單外框（`print_margin`） |
+| `ui_scrollbar_track`, `ui_scrollbar_thumb` | 捲軸軌道、捲軸本體（`background`, `selection`） |
+
 範本在 `inst/templates/template.rstheme`，裡面每個 `{{欄位}}` 會被換成 palette 的值；新增欄位時兩邊都要加。
 
 ## 注意事項
 
 - RStudio 不讓你覆寫**正在使用中**的主題。改完顏色後用 `use_theme()` 重新套用就好，它會自動先切到內建主題、重裝、再切回來；`install_themes()` 遇到這種情況則會報錯並提示你先切換。
-- 需要 RStudio 1.2 以上。
+- 需要 RStudio 1.2 以上，RStudio theme 請用預設的 **Modern**（Global Options > Appearance）。
+- Windows / macOS 桌面版最上面的選單列（File、Edit…）是作業系統原生的，主題改不到。
+- 介面部分用的不是 RStudio 官方承諾穩定的 class，RStudio 改版後可能有少數地方要調整。
 
 ## 致謝
 
 - [doom-themes](https://github.com/doomemacs/themes)（doom-one 配色）
 - [modus-themes](https://protesilaos.com/emacs/modus-themes)，作者 Protesilaos Stavrou（modus-operandi-tinted、modus-vivendi 配色）
+- [rsthemes](https://github.com/gadenbuie/rsthemes)，作者 Garrick Aden-Buie（RStudio 介面的 CSS selector 參考自此，MIT 授權）

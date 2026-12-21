@@ -178,3 +178,225 @@
 .ace_paren_color_4 { color: {{rainbow_5}}; }
 .ace_paren_color_5 { color: {{rainbow_6}}; }
 .ace_paren_color_6 { color: {{rainbow_7}}; }
+
+/* ========================================================================
+ * RStudio UI: pane background, tabs, toolbars, menus, scrollbars
+ *
+ * Selectors adapted from the rsthemes package by Garrick Aden-Buie
+ * (https://github.com/gadenbuie/rsthemes, MIT licence).
+ * `.rstudio-themes-default` is used for light themes and
+ * `.rstudio-themes-dark-grey` for dark ones, so both are listed.
+ * ===================================================================== */
+
+/* ---- Pane contents (Environment, Files, Help, ...) --------------------- */
+
+.rstudio-themes-flat .ace_editor_theme,
+.rstudio-themes-flat .ace_editor_theme table,
+.rstudio-themes-flat .ace_editor_theme table thead > tr > th {
+  background-color: {{background}} !important;
+  color: {{foreground}} !important;
+}
+
+.rstudio-themes-flat .gwt-Label {
+  color: {{foreground}};
+}
+
+/* Modal dialogs stay light in RStudio; keep their labels readable */
+.gwt-DialogBox-ModalDialog .dialogContent .gwt-Label {
+  color: #333333;
+}
+
+/* ---- Window background and the gaps between panes --------------------- */
+
+.rstudio-themes-flat .rstudio-themes-default,
+.rstudio-themes-flat .rstudio-themes-dark-grey {
+  background: {{ui_background}} !important;
+  color: {{foreground}} !important;
+}
+
+.rstudio-themes-flat .rstudio-themes-default .rstudio-themes-background,
+.rstudio-themes-flat .rstudio-themes-dark-grey .rstudio-themes-background {
+  background: {{ui_background}} !important;
+}
+
+.rstudio-themes-flat .rstudio-themes-default .rstudio-themes-border,
+.rstudio-themes-flat .rstudio-themes-dark-grey .rstudio-themes-border {
+  border-color: {{ui_border}};
+}
+
+/* Pane splitters: let the window background show through */
+.rstudio-themes-flat .rstudio-themes-default .gwt-SplitLayoutPanel-HDragger,
+.rstudio-themes-flat .rstudio-themes-default .gwt-SplitLayoutPanel-VDragger,
+.rstudio-themes-flat .rstudio-themes-dark-grey .gwt-SplitLayoutPanel-HDragger,
+.rstudio-themes-flat .rstudio-themes-dark-grey .gwt-SplitLayoutPanel-VDragger {
+  background: transparent !important;
+}
+
+/* Collapsed toolbar on RStudio Server */
+.rstudio-themes-flat .rstudio-themes-default header + [role="navigation"] > table > tbody > tr > td,
+.rstudio-themes-flat .rstudio-themes-default [role="banner"] + [role="navigation"] > table > tbody > tr > td,
+.rstudio-themes-flat .rstudio-themes-dark-grey header + [role="navigation"] > table > tbody > tr > td,
+.rstudio-themes-flat .rstudio-themes-dark-grey [role="banner"] + [role="navigation"] > table > tbody > tr > td {
+  background: {{ui_background}};
+  border-color: {{ui_border}};
+}
+
+/* ---- Pane tabs ---------------------------------------------------------- */
+
+/* Tab strip and inactive tabs */
+table.rstheme_tabLayoutCenter,
+.rstudio-themes-flat .rstudio-themes-default .gwt-TabLayoutPanelTabs,
+.rstudio-themes-flat .rstudio-themes-dark-grey .gwt-TabLayoutPanelTabs,
+.rstheme_multiPodUtilityTabArea {
+  background: {{ui_tab_bg}} !important;
+}
+
+table.rstheme_tabLayoutCenter .gwt-Label,
+.rstudio-themes-flat .rstudio-themes-default .gwt-TabLayoutPanelTabs .gwt-Label,
+.rstudio-themes-flat .rstudio-themes-dark-grey .gwt-TabLayoutPanelTabs .gwt-Label,
+.rstheme_multiPodUtilityTabArea .gwt-Label {
+  color: {{ui_tab_fg}};
+}
+
+/* Hovered tab */
+.rstudio-themes-flat .rstudio-themes-default .gwt-TabLayoutPanelTab:hover .rstheme_tabLayoutCenter,
+.rstudio-themes-flat .rstudio-themes-dark-grey .gwt-TabLayoutPanelTab:hover .rstheme_tabLayoutCenter {
+  background: {{ui_tab_hover_bg}} !important;
+}
+
+/* Selected tab */
+.rstudio-themes-flat .rstudio-themes-default .rstheme_center,
+.rstudio-themes-flat .rstudio-themes-default .gwt-TabLayoutPanelTabs .gwt-TabLayoutPanelTab-selected table.rstheme_tabLayoutCenter,
+.rstudio-themes-flat .rstudio-themes-dark-grey .rstheme_center,
+.rstudio-themes-flat .rstudio-themes-dark-grey .gwt-TabLayoutPanelTabs .gwt-TabLayoutPanelTab-selected table.rstheme_tabLayoutCenter {
+  background: {{ui_tab_active_bg}} !important;
+}
+
+.rstudio-themes-flat .rstudio-themes-default .gwt-TabLayoutPanelTab-selected .gwt-Label,
+.rstudio-themes-flat .rstudio-themes-dark-grey .gwt-TabLayoutPanelTab-selected .gwt-Label {
+  color: {{ui_tab_active_fg}};
+}
+
+/* Older layouts: area behind the tabs */
+.rstudio-themes-flat .rstudio-themes-default .windowframe > div:last-child > div > div > div > div > div:not(.gwt-TabLayoutPanelTabs),
+.rstudio-themes-flat .rstudio-themes-default .windowframe > div:last-child > div > div > div:nth-child(3) > div,
+.rstudio-themes-flat .rstudio-themes-dark-grey .windowframe > div:last-child > div > div > div > div > div:not(.gwt-TabLayoutPanelTabs),
+.rstudio-themes-flat .rstudio-themes-dark-grey .windowframe > div:last-child > div > div > div:nth-child(3) > div {
+  background: {{ui_tab_bg}} !important;
+}
+
+/* ---- Toolbars ----------------------------------------------------------- */
+
+/* Main toolbar and pane toolbars */
+.rstudio-themes-flat .rstheme_toolbarWrapper,
+.rstheme_secondaryToolbar,
+.rstudio-themes-flat .dataGridHeader {
+  background: {{ui_toolbar_bg}} !important;
+}
+
+.rstudio-themes-flat .rstheme_toolbarWrapper button,
+.rstudio-themes-flat .rstheme_toolbarWrapper a,
+.rstudio-themes-flat .rstheme_toolbarWrapper div {
+  color: {{ui_toolbar_fg}} !important;
+}
+
+/* Search boxes */
+.rstudio-themes-flat .search,
+.rstudio-themes-flat.rstudio-themes-default-menus .search,
+.rstudio-themes-flat .rstudio-themes-dark .search,
+.rstudio-themes-flat.rstudio-themes-dark-menus .search {
+  background: {{ui_search_bg}} !important;
+}
+
+/* Job / build progress bar */
+.rstheme_toolbarWrapper [role="progressbar"] > div,
+.windowframe [role="progressbar"] > div {
+  background-color: {{ui_progress}};
+}
+
+/* File names in Find in Files */
+.rstudio-themes-flat #rstudio_workbench_panel_find_in_files td[colspan="2"] {
+  color: {{keyword}};
+}
+
+/* ---- Popups: autocomplete, menus, tooltips ------------------------------ */
+
+.rstudio-themes-flat .popupMiddleCenter,
+.rstudio-themes-flat .menuPopupMiddleCenter,
+.rstudio-themes-flat .suggestPopupMiddleCenter {
+  background: {{ui_menu_bg}} !important;
+  color: {{ui_menu_fg}} !important;
+}
+
+.rstudio-themes-flat .popupMiddleCenter .item.item-selected,
+.rstudio-themes-flat .menuPopupMiddleCenter .item.item-selected,
+.rstudio-themes-flat .suggestPopupMiddleCenter .item.item-selected {
+  background: {{ui_menu_selected_bg}} !important;
+  color: {{ui_menu_selected_fg}} !important;
+}
+
+.rstudio-themes-flat .gwt-MenuItem.gwt-MenuItem-selected,
+.rstudio-themes-flat .gwt-MenuItem.gwt-MenuItem-selected > table {
+  background: {{ui_menu_selected_bg}};
+  color: {{ui_menu_selected_fg}};
+}
+
+.rstudio-themes-flat .themedPopupPanel,
+.rstudio-themes-flat .themedPopupPanel ~ div.popupContent div:nth-child(1) {
+  border: solid 1px {{ui_menu_border}};
+}
+
+.rstudio-themes-flat .popupContent {
+  background: {{ui_menu_bg}};
+  color: {{ui_menu_fg}};
+  border-color: {{ui_menu_border}};
+}
+
+.rstudio-themes-flat .popupContent:not(.popupMiddleCenterInner) div div:nth-child(2) {
+  background-color: unset;
+  border: none;
+}
+
+.rstudio-themes-flat .popupContent + .rstudio-themes-scrollbars {
+  border-color: {{ui_menu_border}};
+}
+
+/* ---- Data viewer (View()) ----------------------------------------------- */
+
+.dataTables_wrapper thead th,
+.dataTables_scrollBody table tbody td:first-child,
+.dataTables_info {
+  background-color: {{ui_toolbar_bg}} !important;
+  color: {{ui_toolbar_fg}} !important;
+}
+
+.rstudio-themes-dark .dataGridHeader,
+.rstudio-themes-dark tr[__gwt_header_row] > td,
+.rstudio-themes-dark tr[__gwt_header_row] > th {
+  background-color: {{ui_toolbar_bg}} !important;
+  border-color: {{ui_border}} !important;
+}
+
+/* ---- Scrollbars ------------------------------------------------------- */
+
+.rstudio-themes-flat .rstudio-themes-scrollbars ::-webkit-scrollbar {
+  background-color: unset;
+}
+
+.rstudio-themes-flat *::-webkit-scrollbar-track {
+  background: {{ui_scrollbar_track}};
+}
+
+.rstudio-themes-flat *::-webkit-scrollbar-thumb {
+  background-color: {{ui_scrollbar_thumb}};
+  border-radius: 0;
+  border: 2px solid {{ui_scrollbar_track}};
+}
+
+/* ---- Terminal --------------------------------------------------------- */
+
+.terminal,
+.terminal .xterm-viewport {
+  background-color: {{background}} !important;
+  color: {{foreground}};
+}
